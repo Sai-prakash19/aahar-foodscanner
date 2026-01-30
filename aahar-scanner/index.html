@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aahar Scanner - Indian Food Nutrition Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">🍛</div>
+                <h1 class="logo-text">Aahar Scanner</h1>
+            </div>
+            <p class="tagline">Discover the nutrition in your plate</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h2>Upload Your Food Photo</h2>
+                        <p>Take a photo or upload an image of your Indian dish</p>
+                        <button class="btn-primary" id="uploadBtn">Choose Image</button>
+                        <span class="upload-hint">or drag and drop here</span>
+                    </div>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="image-preview hidden" id="imagePreview">
+                    <img id="previewImg" src="" alt="Food preview">
+                    <div class="preview-actions">
+                        <button class="btn-secondary" id="changeImageBtn">Change Image</button>
+                        <button class="btn-primary" id="analyzeBtn">
+                            <span class="btn-text">Analyze Nutrition</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section hidden" id="resultsSection">
+                <div class="identified-food">
+                    <h3>Identified Dish</h3>
+                    <div class="food-name" id="foodName">---</div>
+                    <div class="confidence" id="confidence">---</div>
+                </div>
+
+                <div class="nutrition-grid">
+                    <div class="nutrition-card calories">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-content">
+                            <span class="card-label">Calories</span>
+                            <span class="card-value" id="calories">---</span>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card protein">
+                        <div class="card-icon">💪</div>
+                        <div class="card-content">
+                            <span class="card-label">Protein</span>
+                            <span class="card-value" id="protein">---</span>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card carbs">
+                        <div class="card-icon">🌾</div>
+                        <div class="card-content">
+                            <span class="card-label">Carbs</span>
+                            <span class="card-value" id="carbs">---</span>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card fats">
+                        <div class="card-icon">🥑</div>
+                        <div class="card-content">
+                            <span class="card-label">Fats</span>
+                            <span class="card-value" id="fats">---</span>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card fiber">
+                        <div class="card-icon">🥗</div>
+                        <div class="card-content">
+                            <span class="card-label">Fiber</span>
+                            <span class="card-value" id="fiber">---</span>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card sodium">
+                        <div class="card-icon">🧂</div>
+                        <div class="card-content">
+                            <span class="card-label">Sodium</span>
+                            <span class="card-value" id="sodium">---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ingredients-section">
+                    <h3>Typical Ingredients</h3>
+                    <div class="ingredients-list" id="ingredientsList">---</div>
+                </div>
+
+                <div class="health-insights">
+                    <h3>Health Insights</h3>
+                    <div class="insights-content" id="healthInsights">---</div>
+                </div>
+
+                <button class="btn-reset" id="resetBtn">Scan Another Dish</button>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-message hidden" id="errorMessage">
+                <div class="error-icon">⚠️</div>
+                <p id="errorText"></p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by AI • Nutritional values are approximate</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

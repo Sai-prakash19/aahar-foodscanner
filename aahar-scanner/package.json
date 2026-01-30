@@ -1,0 +1,15 @@
+{
+  "name": "aahar-scanner",
+  "version": "1.0.0",
+  "description": "Indian Food Nutrition Scanner using Hugging Face AI",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
